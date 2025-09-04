@@ -1,0 +1,51 @@
+// components/FlightCampaigns.tsx
+
+"use client";
+import { useState } from "react";
+
+
+
+const campaignCards = [
+  {
+    title: "300 TL net indirim!",
+    subtitle: "Uçak bileti alana otel rezervasyonunda indirim",
+    validUntil: "31 Aralık 2025’e kadar geçerli",
+    tag: "Uçak | Otel",
+  },
+  {
+    title: "175 TL net indirim!",
+    subtitle: "Otel rezervasyonu yapana uçak biletinde indirim",
+    validUntil: "31 Aralık 2025’e kadar geçerli",
+    tag: "Otel | Uçak",
+  },
+];
+
+export default function FlightCampaigns() {
+  const [selectedCategory, setSelectedCategory] = useState("Öne Çıkan");
+
+  return (
+    <section className="max-w-6xl mx-auto px-4 py-8">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-semibold">Obilet’e özel fırsatlar</h2>
+        <button className="text-sm text-green-600 font-medium border border-green-600 px-3 py-1 rounded hover:bg-green-50">
+          Tüm Kampanyalar
+        </button>
+      </div>
+
+   
+      <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        {campaignCards.map((card, index) => (
+          <div
+            key={index}
+            className="min-w-[280px] bg-white border border-gray-200 rounded-xl p-4 shadow-sm"
+          >
+            <p className="text-xs text-gray-400 mb-2">{card.tag}</p>
+            <p className="text-lg font-semibold text-red-600">{card.title}</p>
+            <p className="text-sm text-gray-600 mt-1">{card.subtitle}</p>
+            <p className="text-xs text-gray-400 mt-2">{card.validUntil}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
